@@ -1,0 +1,258 @@
+/* ====================================
+   ESTILOS GENERALES Y RESET
+   ==================================== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: #0f0f1a;
+    color: #f0f0f0;
+    padding: 2rem;
+    line-height: 1.5;
+}
+
+h1 {
+    text-align: center;
+    font-size: 2.5rem;
+    margin-bottom: 0.5rem;
+    background: linear-gradient(135deg, #fff, #a855f7, #3b82f6);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+}
+
+.subtitulo {
+    text-align: center;
+    color: #aaa;
+    margin-bottom: 3rem;
+    font-size: 1.1rem;
+}
+
+/* ====================================
+   GRID DEL CATÁLOGO
+   ==================================== */
+
+.catalogo {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 2rem;
+    max-width: 1400px;
+    margin: 0 auto;
+}
+
+/* ====================================
+   TARJETAS DE CADA EFECTO
+   ==================================== */
+
+.tarjeta {
+    background: rgba(30, 30, 46, 0.7);
+    backdrop-filter: blur(2px);
+    border-radius: 1.5rem;
+    overflow: hidden;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.tarjeta:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 20px 30px -12px rgba(0, 0, 0, 0.5);
+    border-color: rgba(168, 85, 247, 0.3);
+}
+
+/* Muestra del efecto (área visual) */
+.muestra {
+    height: 220px;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.etiqueta {
+    background: rgba(0, 0, 0, 0.6);
+    backdrop-filter: blur(4px);
+    padding: 0.5rem 1rem;
+    border-radius: 2rem;
+    font-size: 0.9rem;
+    font-weight: bold;
+    letter-spacing: 1px;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.info {
+    padding: 1.5rem;
+}
+
+.info h3 {
+    font-size: 1.4rem;
+    margin-bottom: 0.5rem;
+}
+
+.info p {
+    color: #ccc;
+    font-size: 0.95rem;
+    margin-bottom: 1.2rem;
+}
+
+.btn-copiar {
+    background: linear-gradient(90deg, #3b82f6, #a855f7);
+    border: none;
+    color: white;
+    padding: 0.7rem 1.2rem;
+    border-radius: 2rem;
+    cursor: pointer;
+    font-weight: bold;
+    transition: transform 0.2s, opacity 0.2s;
+    width: 100%;
+}
+
+.btn-copiar:hover {
+    transform: scale(1.02);
+    opacity: 0.9;
+}
+
+.nota {
+    display: block;
+    margin-top: 0.5rem;
+    font-size: 0.7rem;
+    color: #888;
+}
+
+/* Footer */
+.footer {
+    text-align: center;
+    margin-top: 4rem;
+    padding-top: 2rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    color: #888;
+    font-size: 0.85rem;
+}
+
+/* ====================================
+   EFECTO 1: GRADIENTE ANIMADO
+   ==================================== */
+
+.efecto-gradiente {
+    background: linear-gradient(45deg, #ff6b6b, #4ecdc4, #45b7d1, #f9ca24);
+    background-size: 300% 300%;
+    animation: moverGradiente 8s ease infinite;
+}
+
+@keyframes moverGradiente {
+    0% {
+        background-position: 0% 50%;
+    }
+    50% {
+        background-position: 100% 50%;
+    }
+    100% {
+        background-position: 0% 50%;
+    }
+}
+
+/* ====================================
+   EFECTO 2: PATRÓN DE PUNTOS
+   ==================================== */
+
+.efecto-puntos {
+    background-color: #1a1a2e;
+    background-image: radial-gradient(circle at 2px 2px, rgba(255, 255, 255, 0.4) 1.5px, transparent 1.5px);
+    background-size: 32px 32px;
+}
+
+/* ====================================
+   EFECTO 3: ONDAS MÚLTIPLES (CSS PURO)
+   ==================================== */
+
+.efecto-ondas {
+    background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+    position: relative;
+    overflow: hidden;
+}
+
+/* Capa de ondas usando pseudo-elementos */
+.efecto-ondas::before,
+.efecto-ondas::after {
+    content: "";
+    position: absolute;
+    width: 200%;
+    height: 200%;
+    top: -50%;
+    left: -50%;
+    background: repeating-radial-gradient(circle at 30% 40%, rgba(255, 255, 255, 0.08) 0px, rgba(255, 255, 255, 0.08) 2px, transparent 2px, transparent 8px);
+    border-radius: 38% 62% 63% 37% / 41% 44% 56% 59%;
+    animation: moverOndas 15s infinite linear;
+    pointer-events: none;
+}
+
+.efecto-ondas::after {
+    background: repeating-radial-gradient(circle at 70% 60%, rgba(100, 200, 255, 0.1) 0px, rgba(100, 200, 255, 0.1) 2px, transparent 2px, transparent 12px);
+    animation: moverOndas 20s infinite reverse;
+    opacity: 0.6;
+}
+
+@keyframes moverOndas {
+    0% {
+        transform: rotate(0deg) scale(1);
+    }
+    100% {
+        transform: rotate(360deg) scale(1.1);
+    }
+}
+
+/* ====================================
+   EFECTO 4: GLASSMORPHISM (VIDRIO)
+   ==================================== */
+
+.efecto-glass {
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    position: relative;
+}
+
+/* Para darle más realismo, agregamos un sutil gradiente de fondo detrás */
+.efecto-glass::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.2), rgba(255, 255, 255, 0));
+    border-radius: inherit;
+    z-index: -1;
+}
+
+/* Pequeño ajuste para que la etiqueta se vea bien en glass */
+.efecto-glass .etiqueta {
+    background: rgba(0, 0, 0, 0.4);
+    backdrop-filter: blur(2px);
+}
+
+/* ====================================
+   RESPONSIVE
+   ==================================== */
+
+@media (max-width: 768px) {
+    body {
+        padding: 1rem;
+    }
+    
+    h1 {
+        font-size: 1.8rem;
+    }
+    
+    .catalogo {
+        gap: 1.2rem;
+    }
+    
+    .muestra {
+        height: 180px;
+    }
+}

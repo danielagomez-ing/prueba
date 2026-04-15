@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Catálogo de Efectos para Fondos - CSS</title>
+    <!-- Enlazamos el archivo CSS externo -->
+    <link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+
+    <h1>🎨 Catálogo de Efectos para Fondos</h1>
+    <p class="subtitulo">4 efectos modernos con CSS puro</p>
+
+    <div class="catalogo">
+        
+        <!-- EFECTO 1: Gradiente Animado -->
+        <div class="tarjeta">
+            <div class="muestra efecto-gradiente">
+                <span class="etiqueta">Gradiente Animado</span>
+            </div>
+            <div class="info">
+                <h3>✨ Gradiente en movimiento</h3>
+                <p>Fondo con degradado que se mueve suavemente. Ideal para headers o secciones destacadas.</p>
+                <button class="btn-copiar" data-codigo="background: linear-gradient(45deg, #ff6b6b, #4ecdc4, #45b7d1); background-size: 200% 200%; animation: moverGradiente 6s ease infinite;">Copiar CSS</button>
+            </div>
+        </div>
+
+        <!-- EFECTO 2: Patrón de Puntos -->
+        <div class="tarjeta">
+            <div class="muestra efecto-puntos">
+                <span class="etiqueta">Patrón de Puntos</span>
+            </div>
+            <div class="info">
+                <h3>⚫ Patrón de puntos</h3>
+                <p>Fondo con puntos espaciados uniformemente. Perfecto para fondos sutiles o tarjetas.</p>
+                <button class="btn-copiar" data-codigo="background-color: #1a1a2e; background-image: radial-gradient(#ffffff30 1.5px, transparent 1.5px); background-size: 30px 30px;">Copiar CSS</button>
+            </div>
+        </div>
+
+        <!-- EFECTO 3: Ondas Múltiples -->
+        <div class="tarjeta">
+            <div class="muestra efecto-ondas">
+                <span class="etiqueta">Ondas CSS</span>
+            </div>
+            <div class="info">
+                <h3>🌊 Ondas en movimiento</h3>
+                <p>Efecto de ondas superpuestas que se desplazan. Genial para pies de página o secciones creativas.</p>
+                <button class="btn-copiar" data-codigo="background: linear-gradient(45deg, #0f2027, #203a43, #2c5364); position: relative; overflow: hidden;">Copiar CSS</button>
+                <small class="nota">(Requiere pseudo-elementos - ver código completo)</small>
+            </div>
+        </div>
+
+        <!-- EFECTO 4: Glassmorphism (Vidrio) -->
+        <div class="tarjeta">
+            <div class="muestra efecto-glass">
+                <span class="etiqueta">Glassmorphism</span>
+            </div>
+            <div class="info">
+                <h3>🥂 Efecto vidrio</h3>
+                <p>Fondo con blur y transparencia. Muy usado en diseños modernos y tarjetas flotantes.</p>
+                <button class="btn-copiar" data-codigo="background: rgba(255, 255, 255, 0.15); backdrop-filter: blur(10px); border: 1px solid rgba(255,255,255,0.2);">Copiar CSS</button>
+            </div>
+        </div>
+    </div>
+
+    <footer class="footer">
+        <p>📚 Catálogo de efectos - Creado para tu clase de CSS | Usa los botones para copiar cada efecto</p>
+    </footer>
+
+    <!-- Pequeño script para copiar CSS -->
+    <script>
+        document.querySelectorAll('.btn-copiar').forEach(boton => {
+            boton.addEventListener('click', () => {
+                const codigo = boton.getAttribute('data-codigo');
+                navigator.clipboard.writeText(codigo);
+                
+                const textoOriginal = boton.textContent;
+                boton.textContent = '✅ ¡Copiado!';
+                setTimeout(() => {
+                    boton.textContent = textoOriginal;
+                }, 1500);
+            });
+        });
+    </script>
+</body>
+</html>
